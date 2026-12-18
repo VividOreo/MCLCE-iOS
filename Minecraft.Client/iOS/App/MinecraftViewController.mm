@@ -1,5 +1,6 @@
 #import "MinecraftViewController.h"
 #import "MetalView.h"
+#import "TouchOverlayView.h"
 
 #import <QuartzCore/CADisplayLink.h>
 #import <GameController/GameController.h>
