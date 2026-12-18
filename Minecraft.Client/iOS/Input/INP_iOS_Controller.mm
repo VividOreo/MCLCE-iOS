@@ -20,6 +20,7 @@ namespace {
 constexpr int kMaxPads = 4;
 std::mutex g_mu;
 mcle_ios_pad_state g_state[kMaxPads] = {};
+mcle_ios_pad_state g_touchState = {};
 
 id g_connectObserver = nil;
 id g_disconnectObserver = nil;
