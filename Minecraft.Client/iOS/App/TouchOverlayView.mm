@@ -167,7 +167,6 @@
     sender.backgroundColor = [UIColor colorWithWhite:0.1 alpha:0.42];
 }
 
-// Pass touches through if they hit empty space? No, capture empty space for joystick & camera look!
 - (void)touchesBegan:(NSSet<UITouch*>*)touches withEvent:(UIEvent*)event {
     if (self.controlsHidden) return;
     CGFloat halfW = self.bounds.size.width * 0.5;
@@ -234,7 +233,6 @@
 
 - (void)updateTouchPad {
     mcle_ios_touch_set(self.buttonMask, self.stickX, self.stickY, self.lookVelX, self.lookVelY);
-    // Decay camera velocity when finger stops moving while still held down
     self.lookVelX *= 0.35f;
     self.lookVelY *= 0.35f;
 }
