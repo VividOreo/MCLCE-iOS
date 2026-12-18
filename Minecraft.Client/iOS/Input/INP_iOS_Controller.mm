@@ -120,9 +120,33 @@ extern "C" void mcle_ios_input_shutdown(void) {
     if (g_disconnectObserver) { [nc removeObserver:g_disconnectObserver]; g_disconnectObserver = nil; }
 }
 
+extern "C" void mcle_ios_touch_set(uint32_t buttons, float lx, float ly, float rx, float ry) {
+    std::lock_guard<std::mutex> lk(g_mu);
+    g_touchState.connected = 1;
+    g_touchState.buttons = buttons;
+    g_touchState.lx = lx;
+    g_touchState.ly = ly;
+    g_touchState.rx = rx;
+    g_touchState.ry = ry;
+    g_touchState.lt = (buttons & _360_JOY_BUTTON_LT) ? 1.0f : 0.0f;
+    g_touchState.rt = (buttons & _360_JOY_BUTTON_RT) ? 1.0f : 0.0f;
+}
+
 extern "C" int mcle_ios_input_poll(int index, mcle_ios_pad_state* out) {
     if (!out || index < 0 || index >= kMaxPads) return 0;
     std::lock_guard<std::mutex> lk(g_mu);
     *out = g_state[index];
-    return g_state[index].connected ? 1 : 0;
+    if (index == 0) {
+        mcle_ios_pad_state t = g_touchState;
+        mcle_ios_pad_state_finish(&t, mcle_settings_get(11 /*ControlSouthPaw*/));
+        out->connected = 1;
+        out->buttons |= t.buttons;
+        if (t.lx != 0.0f) out->lx = t.lx;
+        if (t.ly != 0.0f) out->ly = t.ly;
+        if (t.rx != 0.0f) out->rx = t.rx;
+        if (t.ry != 0.0f) out->ry = t.ry;
+        if (t.lt > out->lt) out->lt = t.lt;
+        if (t.rt > out->rt) out->rt = t.rt;
+    }
+    return out->connected ? 1 : 0;
 }
