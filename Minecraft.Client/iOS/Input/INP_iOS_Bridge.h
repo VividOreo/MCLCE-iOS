@@ -41,6 +41,8 @@ int mcle_ios_input_poll(int index, mcle_ios_pad_state* out);
 // trigger buttons, and leaves the sticks as the game is handed them.
 void mcle_ios_pad_state_finish(mcle_ios_pad_state* s, int southpaw);
 
+void mcle_ios_touch_set(uint32_t buttons, float lx, float ly, float rx, float ry);
+
 #ifdef __cplusplus
 }
 #endif
